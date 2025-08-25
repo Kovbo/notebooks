@@ -7,23 +7,30 @@ import subprocess
 from datetime import datetime
 from glob import glob
 
+
 def get_current_git_branch():
     try:
         # Run the git command to get the current branch name
         # '--abbrev-ref HEAD' gives the branch name (e.g., 'main', 'feature/new-feature')
         # 'STDOUT' captures standard output, 'STDERR' redirects error output
-        branch_name = subprocess.check_output(
-            ['git', 'rev-parse', '--abbrev-ref', 'HEAD'],
-            stderr=subprocess.STDOUT
-        ).strip().decode('utf-8')
+        branch_name = (
+            subprocess.check_output(
+                ["git", "rev-parse", "--abbrev-ref", "HEAD"], stderr=subprocess.STDOUT
+            )
+            .strip()
+            .decode("utf-8")
+        )
         return branch_name
     except subprocess.CalledProcessError as e:
         print(f"Error getting Git branch: {e}")
         print(f"Command output: {e.output.decode('utf-8')}")
         return None
     except FileNotFoundError:
-        print("Error: 'git' command not found. Make sure Git is installed and in your PATH.")
+        print(
+            "Error: 'git' command not found. Make sure Git is installed and in your PATH."
+        )
         return None
+
 
 current_branch = get_current_git_branch()
 # =======================================================
@@ -43,19 +50,36 @@ You will learn how to do [data prep](#Data), how to [train](#Train), how to [run
 
 announcement_separation = '<div class="align-center">'
 
-general_announcement_content_hf_course = general_announcement_content.split(announcement_separation)
-general_announcement_content_hf_course = general_announcement_content_hf_course[0] + announcement_separation + '<a href="https://huggingface.co/learn/nlp-course/en/chapter12/6?fw=pt"><img src="https://github.com/unslothai/notebooks/raw/main/assets/hf%20course.png" width="165"></a>' + general_announcement_content_hf_course[1]
-general_announcement_content_hf_course = general_announcement_content_hf_course.split("To install Unsloth")
+general_announcement_content_hf_course = general_announcement_content.split(
+    announcement_separation
+)
+general_announcement_content_hf_course = (
+    general_announcement_content_hf_course[0]
+    + announcement_separation
+    + '<a href="https://huggingface.co/learn/nlp-course/en/chapter12/6?fw=pt"><img src="https://github.com/unslothai/notebooks/raw/main/assets/hf%20course.png" width="165"></a>'
+    + general_announcement_content_hf_course[1]
+)
+general_announcement_content_hf_course = general_announcement_content_hf_course.split(
+    "To install Unsloth"
+)
 hf_additional_string_announcement = "In this [Hugging Face](https://huggingface.co/learn/nlp-course/en/chapter12/6?fw=pt) and Unsloth notebook, you will learn to transform {full_model_name} into a Reasoning model using GRPO."
 general_announcement_content_hf_course = (
-    general_announcement_content_hf_course[0] + 
-    hf_additional_string_announcement + 
-    "\n\n" +
-    "To install Unsloth" + general_announcement_content_hf_course[1]
+    general_announcement_content_hf_course[0]
+    + hf_additional_string_announcement
+    + "\n\n"
+    + "To install Unsloth"
+    + general_announcement_content_hf_course[1]
 )
 
-general_announcement_content_meta = general_announcement_content.split(announcement_separation)
-general_announcement_content_meta = general_announcement_content_meta[0] + "\n\n" + '<a href="https://github.com/meta-llama/synthetic-data-kit"><img src="https://raw.githubusercontent.com/unslothai/notebooks/refs/heads/main/assets/meta%20round%20logo.png" width="137"></a>' + general_announcement_content_meta[1]
+general_announcement_content_meta = general_announcement_content.split(
+    announcement_separation
+)
+general_announcement_content_meta = (
+    general_announcement_content_meta[0]
+    + "\n\n"
+    + '<a href="https://github.com/meta-llama/synthetic-data-kit"><img src="https://raw.githubusercontent.com/unslothai/notebooks/refs/heads/main/assets/meta%20round%20logo.png" width="137"></a>'
+    + general_announcement_content_meta[1]
+)
 
 # =======================================================
 # INSTALLATION (MANY OF THIS IS SPECIFIC TO ONE OF THE NOTEBOOKS)
@@ -106,7 +130,7 @@ else:
     try: import numpy; get_numpy = f"numpy=={numpy.__version__}"
     except: get_numpy = "numpy"
     try: import subprocess; is_t4 = "Tesla T4" in str(subprocess.check_output(["nvidia-smi"]))
-    except: is_tesla_t4 = False
+    except: is_t4 = False
     get_vllm, get_triton = ("vllm==0.10.1", "triton==3.2.0") if is_t4 else ("vllm", "triton")
     !uv pip install -qqq --upgrade \
         unsloth {get_vllm} {get_numpy} torchvision bitsandbytes xformers transformers
@@ -118,7 +142,7 @@ installation_grpo_kaggle_content = """%%capture
 try: import numpy; get_numpy = f"numpy=={numpy.__version__}"
 except: get_numpy = "numpy"
 try: import subprocess; is_t4 = "Tesla T4" in str(subprocess.check_output(["nvidia-smi"]))
-except: is_tesla_t4 = False
+except: is_t4 = False
 get_vllm, get_triton = ("vllm==0.10.1", "triton==3.2.0") if is_t4 else ("vllm", "triton")
 !uv pip install -qqq --upgrade \
     unsloth {get_vllm} {get_numpy} torchvision bitsandbytes xformers transformers
@@ -139,7 +163,7 @@ else:
     try: import numpy; get_numpy = f"numpy=={numpy.__version__}"
     except: get_numpy = "numpy"
     try: import subprocess; is_t4 = "Tesla T4" in str(subprocess.check_output(["nvidia-smi"]))
-    except: is_tesla_t4 = False
+    except: is_t4 = False
     get_vllm, get_triton = ("vllm==0.10.1", "triton==3.2.0") if is_t4 else ("vllm", "triton")
     !uv pip install -qqq --upgrade \
         unsloth {get_vllm} {get_numpy} torchvision bitsandbytes xformers transformers
@@ -151,7 +175,7 @@ installation_grpo_synthetic_data_content = """%%capture
 try: import numpy; get_numpy = f"numpy=={numpy.__version__}"
 except: get_numpy = "numpy"
 try: import subprocess; is_t4 = "Tesla T4" in str(subprocess.check_output(["nvidia-smi"]))
-except: is_tesla_t4 = False
+except: is_t4 = False
 get_vllm, get_triton = ("vllm==0.10.1", "triton==3.2.0") if is_t4 else ("vllm", "triton")
 !uv pip install -qqq --upgrade \
     unsloth {get_vllm} {get_numpy} torchvision bitsandbytes xformers transformers
@@ -165,23 +189,35 @@ get_vllm, get_triton = ("vllm==0.10.1", "triton==3.2.0") if is_t4 else ("vllm", 
 
 # Add install snac under install unsloth
 installation_orpheus_content = installation_content + """\n!pip install snac"""
-installation_orpheus_kaggle_content = installation_kaggle_content + """\n!pip install snac"""
+installation_orpheus_kaggle_content = (
+    installation_kaggle_content + """\n!pip install snac"""
+)
 
 # =======================================================
 # Whisper Notebook
 # =======================================================
 
-installation_whisper_content = installation_content + """\n!pip install librosa soundfile evaluate jiwer"""
-installation_whisper_kaggle_content = installation_kaggle_content + """\n!pip install librosa soundfile evaluate jiwer"""
+installation_whisper_content = (
+    installation_content + """\n!pip install librosa soundfile evaluate jiwer"""
+)
+installation_whisper_kaggle_content = (
+    installation_kaggle_content + """\n!pip install librosa soundfile evaluate jiwer"""
+)
 
 # =======================================================
 # Spark Notebook
 # =======================================================
 
-installation_spark_content = installation_content + """\n!git clone https://github.com/SparkAudio/Spark-TTS
+installation_spark_content = (
+    installation_content
+    + """\n!git clone https://github.com/SparkAudio/Spark-TTS
 !pip install omegaconf einx"""
-installation_spark_kaggle_content = installation_kaggle_content + """\n!git clone https://github.com/SparkAudio/Spark-TTS
+)
+installation_spark_kaggle_content = (
+    installation_kaggle_content
+    + """\n!git clone https://github.com/SparkAudio/Spark-TTS
 !pip install omegaconf einx"""
+)
 
 # =======================================================
 # GPT OSS Notebook
@@ -203,7 +239,9 @@ installation_gpt_oss_kaggle_content = installation_gpt_oss_content
 # Oute Notebook
 # =======================================================
 
-installation_oute_content = installation_content + """\n!pip install omegaconf einx
+installation_oute_content = (
+    installation_content
+    + """\n!pip install omegaconf einx
 !rm -rf OuteTTS && git clone https://github.com/edwko/OuteTTS
 import os
 os.remove("/content/OuteTTS/outetts/models/gguf_model.py")
@@ -212,7 +250,10 @@ os.remove("/content/OuteTTS/outetts/__init__.py")
 !pip install pyloudnorm openai-whisper uroman MeCab loguru flatten_dict ffmpy randomname argbind tiktoken ftfy
 !pip install descript-audio-codec descript-audiotools julius openai-whisper --no-deps
 %env UNSLOTH_DISABLE_FAST_GENERATION = 1"""
-installation_oute_kaggle_content = installation_kaggle_content + """\n!pip install omegaconf einx
+)
+installation_oute_kaggle_content = (
+    installation_kaggle_content
+    + """\n!pip install omegaconf einx
 !rm -rf OuteTTS && git clone https://github.com/edwko/OuteTTS
 import os
 os.remove("/content/OuteTTS/outetts/models/gguf_model.py")
@@ -221,14 +262,19 @@ os.remove("/content/OuteTTS/outetts/__init__.py")
 !pip install pyloudnorm openai-whisper uroman MeCab loguru flatten_dict ffmpy randomname argbind tiktoken ftfy
 !pip install descript-audio-codec descript-audiotools julius openai-whisper --no-deps
 %env UNSLOTH_DISABLE_FAST_GENERATION = 1"""
+)
 
 # =======================================================
 # Llasa Notebook
 # =======================================================
 
 # Llasa Need Unsloth==2025.4.1, Transformers==4.48 to running stable, and trl ==0.15.2
-installation_llasa_content = re.sub(r'\bunsloth\b(==[\d\.]*)?', 'unsloth==2025.4.1', installation_content)
-installation_llasa_content = re.sub(r'\btrl\b(==[\d\.]*)?', 'trl==0.15.2', installation_llasa_content)
+installation_llasa_content = re.sub(
+    r"\bunsloth\b(==[\d\.]*)?", "unsloth==2025.4.1", installation_content
+)
+installation_llasa_content = re.sub(
+    r"\btrl\b(==[\d\.]*)?", "trl==0.15.2", installation_llasa_content
+)
 
 installation_llasa_content += """\
 
@@ -236,23 +282,36 @@ installation_llasa_content += """\
 !pip install transformers==4.48 omegaconf
 %env UNSLOTH_DISABLE_FAST_GENERATION = 1"""
 
-installation_llasa_kaggle_content = installation_kaggle_content + """\n!pip install torchtune torchao vector_quantize_pytorch einx tiktoken xcodec2==0.1.5 --no-deps
+installation_llasa_kaggle_content = (
+    installation_kaggle_content
+    + """\n!pip install torchtune torchao vector_quantize_pytorch einx tiktoken xcodec2==0.1.5 --no-deps
 !pip install transformers==4.48 omegaconf\n%env UNSLOTH_DISABLE_FAST_GENERATION = 1"""
+)
 
 # =======================================================
 # Tool Calling Notebook
 # =======================================================
 
-installation_tool_calling_content = installation_content + """\n!pip install protobuf==3.20.3 # required
+installation_tool_calling_content = (
+    installation_content
+    + """\n!pip install protobuf==3.20.3 # required
 !pip install --no-deps transformers-cfg"""
-installation_tool_calling_kaggle_content = installation_kaggle_content + """\n!pip install protobuf==3.20.3 # required
+)
+installation_tool_calling_kaggle_content = (
+    installation_kaggle_content
+    + """\n!pip install protobuf==3.20.3 # required
 !pip install --no-deps transformers-cfg"""
+)
 
 # =======================================================
 # Sesame CSM Notebook
 # =======================================================
-installation_sesame_csm_content = installation_content + """\n!pip install transformers==4.52.3"""
-installation_sesame_csm_kaggle_content = installation_kaggle_content + """\n!pip install transformers==4.52.3"""
+installation_sesame_csm_content = (
+    installation_content + """\n!pip install transformers==4.52.3"""
+)
+installation_sesame_csm_kaggle_content = (
+    installation_kaggle_content + """\n!pip install transformers==4.52.3"""
+)
 
 # =======================================================
 # SGLang Notebook
@@ -302,7 +361,9 @@ Some other links:
 
 text_for_last_cell_ollama = text_for_last_cell_gguf.replace("Now, ", "You can also ", 1)
 
-text_for_last_cell_gemma3 = text_for_last_cell_gguf.replace("model-unsloth", "gemma-3-finetune")
+text_for_last_cell_gemma3 = text_for_last_cell_gguf.replace(
+    "model-unsloth", "gemma-3-finetune"
+)
 
 text_for_last_cell_non_gguf = """And we're done! If you have any questions on Unsloth, we have a [Discord](https://discord.gg/unsloth) channel! If you find any bugs or want to keep updated with the latest LLM stuff, or need help, join projects etc, feel free to join our Discord!
 
@@ -324,157 +385,144 @@ hf_course_name = "HuggingFace Course"
 
 ARCHITECTURE_MAPPING = {
     # Gemma Family
-    'gemma': 'Gemma',
-    'codegemma': 'Gemma', # Explicitly map specific models if needed
-
+    "gemma": "Gemma",
+    "codegemma": "Gemma",  # Explicitly map specific models if needed
     # Llama Family
-    'llama': 'Llama',
-    'tinylama': 'Llama',
-
+    "llama": "Llama",
+    "tinylama": "Llama",
     # Qwen Family
-    'qwen': 'Qwen',
-
+    "qwen": "Qwen",
     # Phi Family
-    'phi': 'Phi',
-
+    "phi": "Phi",
     # Mistral Family
-    'mistral': 'Mistral',
-    'pixtral': 'Mistral',
-    'zephyr': 'Mistral',
-
+    "mistral": "Mistral",
+    "pixtral": "Mistral",
+    "zephyr": "Mistral",
     # Whisper
-    'whisper': 'Whisper',
-
+    "whisper": "Whisper",
     # Text-to-Speech Models (Group or keep separate?)
-    'oute': 'Oute', 
-    'llasa': 'Llama',
-    'spark': 'Spark',
-    'orpheus': 'Orpheus',
-
+    "oute": "Oute",
+    "llasa": "Llama",
+    "spark": "Spark",
+    "orpheus": "Orpheus",
     # gpt oss
-    'gpt oss': 'GPT-OSS',
-
+    "gpt oss": "GPT-OSS",
     # Linear Attention
-    'falcon' : 'Linear Attention',
-    'liquid' : 'Linear Attention',
-
+    "falcon": "Linear Attention",
+    "liquid": "Linear Attention",
     # Other Models (Assign architecture or keep specific)
     # 'codeforces': 'CodeForces Model', # Example
     # 'unsloth': 'Unsloth Model',     # Example
-    'meta synthetic data': 'Llama',
+    "meta synthetic data": "Llama",
 }
 
 TYPE_MAPPING = {
-    "Gemma3N" : {
-        "Conversational" : "Multimodal"
-    },
-    "Meta Synthetic Data" : {
-        "Synthetic Data" : "GRPO",
-        "GRPO LoRA" : "GRPO"
-    },
+    "Gemma3N": {"Conversational": "Multimodal"},
+    "Meta Synthetic Data": {"Synthetic Data": "GRPO", "GRPO LoRA": "GRPO"},
 }
 
 KNOWN_TYPES_ORDERED = [
-    'Tool Calling',          
-    'Text Completion',       
-    'Synthetic Data',        
-    'Reasoning Conversational',
-    'GRPO LoRA',             
-    
-    'Conversational',
-    'Alpaca',
-    'Vision',
-    'Reasoning',
-    'Completion',
-    'Finetune',             
-    'Studio',               
-    'Coder',                
-    'Inference',            
-    'Ollama',               
-    'Audio',
-    
-    'ORPO',
-    'GRPO',
-    'DPO',
-    'CPT',
-    'TTS',                  
-    'LoRA',
-    'VL',                   
-    'RAFT'
+    "Tool Calling",
+    "Text Completion",
+    "Synthetic Data",
+    "Reasoning Conversational",
+    "GRPO LoRA",
+    "Conversational",
+    "Alpaca",
+    "Vision",
+    "Reasoning",
+    "Completion",
+    "Finetune",
+    "Studio",
+    "Coder",
+    "Inference",
+    "Ollama",
+    "Audio",
+    "ORPO",
+    "GRPO",
+    "DPO",
+    "CPT",
+    "TTS",
+    "LoRA",
+    "VL",
+    "RAFT",
 ]
 
 FIRST_MAPPING_NAME = {
-    "gpt-oss-(20B)-Fine-tuning" : "GPT_OSS_(20B)-Fine-tuning",
+    "gpt-oss-(20B)-Fine-tuning": "GPT_OSS_(20B)-Fine-tuning",
 }
+
 
 def extract_model_info_refined(filename, architecture_mapping, known_types_ordered):
     if not filename.endswith(".ipynb"):
-        return {'name': filename, 'size': None, 'type': None, 'architecture': None}
-    stem = filename[:-len(".ipynb")]
-    original_stem_parts = stem.replace('+', '_').split('_') 
+        return {"name": filename, "size": None, "type": None, "architecture": None}
+    stem = filename[: -len(".ipynb")]
+    original_stem_parts = stem.replace("+", "_").split("_")
     type_ = None
-    stem_searchable = stem.lower().replace('_', ' ').replace('+', ' ')
-    found_type_indices = [] 
+    stem_searchable = stem.lower().replace("_", " ").replace("+", " ")
+    found_type_indices = []
 
     for type_keyword in known_types_ordered:
         kw_lower = type_keyword.lower()
-        pattern = r'\b' + re.escape(kw_lower) + r'\b'
+        pattern = r"\b" + re.escape(kw_lower) + r"\b"
         match = re.search(pattern, stem_searchable)
         if match:
-            type_ = type_keyword 
+            type_ = type_keyword
             try:
-                 
-                 kw_parts = type_keyword.split(' ')
-                 for i in range(len(original_stem_parts) - len(kw_parts) + 1):
-                     match_parts = True
-                     for j in range(len(kw_parts)):
-                         if original_stem_parts[i+j].lower() != kw_parts[j].lower():
-                             match_parts = False
-                             break
-                     if match_parts:
-                         found_type_indices = list(range(i, i + len(kw_parts)))
-                         break
+                kw_parts = type_keyword.split(" ")
+                for i in range(len(original_stem_parts) - len(kw_parts) + 1):
+                    match_parts = True
+                    for j in range(len(kw_parts)):
+                        if original_stem_parts[i + j].lower() != kw_parts[j].lower():
+                            match_parts = False
+                            break
+                    if match_parts:
+                        found_type_indices = list(range(i, i + len(kw_parts)))
+                        break
             except Exception:
-                pass 
-            break 
+                pass
+            break
     size = None
-    size_match = re.search(r'_\((.*?)\)', stem)
+    size_match = re.search(r"_\((.*?)\)", stem)
     size_start_index = -1
     if size_match:
         size = size_match.group(1)
-        size_start_index = size_match.start() 
+        size_start_index = size_match.start()
     name = None
     if size_start_index != -1:
         name_part = stem[:size_start_index]
-        name = name_part.replace('_', ' ').strip()
+        name = name_part.replace("_", " ").strip()
         if not name:
-             post_size_part = stem[size_match.end():]
-             if post_size_part.startswith('_'): post_size_part = post_size_part[1:]
-             if post_size_part.startswith('+'): post_size_part = post_size_part[1:]
-             name = post_size_part.replace('_', ' ').replace('+', ' ').strip()
+            post_size_part = stem[size_match.end() :]
+            if post_size_part.startswith("_"):
+                post_size_part = post_size_part[1:]
+            if post_size_part.startswith("+"):
+                post_size_part = post_size_part[1:]
+            name = post_size_part.replace("_", " ").replace("+", " ").strip()
     else:
-        name = stem.replace('_', ' ').strip()
+        name = stem.replace("_", " ").strip()
         if type_ and name.lower().endswith(type_.lower()):
-            name = name[:-len(type_)].strip()
+            name = name[: -len(type_)].strip()
 
     if not name:
-        name_parts_filtered = [p for i, p in enumerate(original_stem_parts) if i not in found_type_indices]
-        name = ' '.join(name_parts_filtered).strip()
-        if not name: 
-             name = stem.replace('_',' ').strip()
+        name_parts_filtered = [
+            p for i, p in enumerate(original_stem_parts) if i not in found_type_indices
+        ]
+        name = " ".join(name_parts_filtered).strip()
+        if not name:
+            name = stem.replace("_", " ").strip()
 
     architecture = None
-    if name: 
+    if name:
         name_lower_for_mapping = name.lower()
         sorted_keys = sorted(architecture_mapping.keys(), key=len, reverse=True)
         for key in sorted_keys:
-            
-            pattern = r'\b' + re.escape(key.lower()) + r'\b'
+            pattern = r"\b" + re.escape(key.lower()) + r"\b"
             if re.search(pattern, name_lower_for_mapping):
                 architecture = architecture_mapping[key]
                 break
             elif key.lower() in name_lower_for_mapping and architecture is None:
-               architecture = architecture_mapping[key]
+                architecture = architecture_mapping[key]
 
     for key in TYPE_MAPPING:
         if key.lower() in name.lower():
@@ -490,33 +538,23 @@ def extract_model_info_refined(filename, architecture_mapping, known_types_order
         # Remove "kaggle" from the name
         name = name.replace("Kaggle", "").strip()
 
-    return {'name': name,
-            'size': size,
-            'type': type_,
-            'architecture': architecture}
+    return {"name": name, "size": size, "type": type_, "architecture": architecture}
+
 
 extracted_info_refined = {}
 original_template_path = os.path.abspath("original_template")
 list_files = [f for f in os.listdir(original_template_path) if f.endswith(".ipynb")]
 standardized_name = [f.replace("-", "_") for f in list_files]
 
-standard_to_original_name = {
-    k : v for k, v in zip(standardized_name, list_files)
-}
-original_to_standard_name = {
-    v : k for k, v in zip(standardized_name, list_files)
-}
+standard_to_original_name = {k: v for k, v in zip(standardized_name, list_files)}
+original_to_standard_name = {v: k for k, v in zip(standardized_name, list_files)}
 list_files = [f for f in os.listdir(original_template_path) if f.endswith(".ipynb")]
 for std_name in standard_to_original_name:
     extracted_info_refined[std_name] = extract_model_info_refined(
-        std_name,
-        ARCHITECTURE_MAPPING,
-        KNOWN_TYPES_ORDERED  
+        std_name, ARCHITECTURE_MAPPING, KNOWN_TYPES_ORDERED
     )
 
 badge_section = '<a href="{link_colab}" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>'
-
-
 
 
 def copy_folder(source_path, new_name, destination_path=None, replace=False):
@@ -541,6 +579,7 @@ def copy_folder(source_path, new_name, destination_path=None, replace=False):
 def is_path_contains_any(file_path, words):
     return any(re.search(word, file_path, re.IGNORECASE) for word in words)
 
+
 def extract_version_from_row(row):
     """Extracts the version number from a row string for sorting."""
     match = re.search(r"\| (.*?) \|", row)  # Match content between first "|" and " |"
@@ -549,6 +588,7 @@ def extract_version_from_row(row):
         return extract_version(model_name)
     else:
         return (0, 0)
+
 
 def extract_version(model_name):
     """Extracts the version number for sorting.
@@ -599,11 +639,13 @@ def update_notebook_sections(
                     news_markdown_index = i
                     break
 
-        if f"{hf_course_name}-" in notebook_path: 
+        if f"{hf_course_name}-" in notebook_path:
             full_model_name = notebook_path.split("/")[-1].replace(".ipynb", "")
             full_model_name = full_model_name.split("-")
             full_model_name = " ".join(full_model_name[1:]).replace("_", " ")
-            general_announcement = general_announcement_content_hf_course.format(full_model_name=full_model_name)
+            general_announcement = general_announcement_content_hf_course.format(
+                full_model_name=full_model_name
+            )
         elif "Meta" in notebook_path:
             general_announcement = general_announcement_content_meta
 
@@ -688,10 +730,12 @@ def update_notebook_sections(
                                 installation = installation_grpo_content
                                 # TODO: Remove after GRPO numpy bug fixed!
                                 # Error : ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
-                                notebook_content["cells"][i + 2]["source"] = installation_extra_grpo_content
+                                notebook_content["cells"][i + 2]["source"] = (
+                                    installation_extra_grpo_content
+                                )
 
                         # META INSTALLATION
-                        elif is_path_contains_any(notebook_path.lower(), ["Meta"]): 
+                        elif is_path_contains_any(notebook_path.lower(), ["Meta"]):
                             if is_path_contains_any(notebook_path.lower(), ["kaggle"]):
                                 installation = installation_grpo_synthetic_data_content
                                 # Kaggle will delete the second cell instead -> Need to check
@@ -700,8 +744,10 @@ def update_notebook_sections(
                                 installation = installation_synthetic_data_content
                                 # TODO: Remove after GRPO numpy bug fixed!
                                 # Error : ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
-                                notebook_content["cells"][i + 2]["source"] = installation_extra_grpo_content
-                        
+                                notebook_content["cells"][i + 2]["source"] = (
+                                    installation_extra_grpo_content
+                                )
+
                         # ORPHEUS INSTALLATION
                         if is_path_contains_any(notebook_path.lower(), ["orpheus"]):
                             if is_path_contains_any(notebook_path.lower(), ["kaggle"]):
@@ -738,7 +784,9 @@ def update_notebook_sections(
                                 installation = installation_llasa_content
 
                         # TOOL CALLING INSTALLATION
-                        if is_path_contains_any(notebook_path.lower(), ["tool_calling"]):
+                        if is_path_contains_any(
+                            notebook_path.lower(), ["tool_calling"]
+                        ):
                             if is_path_contains_any(notebook_path.lower(), ["kaggle"]):
                                 installation = installation_tool_calling_kaggle_content
                             else:
@@ -757,9 +805,11 @@ def update_notebook_sections(
                                 installation = installation_sglang_kaggle_content
                             else:
                                 installation = installation_sglang_content
-                                
+
                         # GPT OSS INSTALLATION
-                        if is_path_contains_any(notebook_path.lower(), ["gpt_oss", "gpt-oss"]):
+                        if is_path_contains_any(
+                            notebook_path.lower(), ["gpt_oss", "gpt-oss"]
+                        ):
                             if is_path_contains_any(notebook_path.lower(), ["kaggle"]):
                                 installation = installation_gpt_oss_kaggle_content
                             else:
@@ -767,9 +817,13 @@ def update_notebook_sections(
 
                         notebook_content["cells"][i + 1]["source"] = installation
                         updated = True
-                        # TODO: Remove after GRPO numpy bug fixed! 
+                        # TODO: Remove after GRPO numpy bug fixed!
                         # Error: ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
-                        if is_path_contains_any(notebook_path.lower(), ["grpo"]) and not is_path_contains_any(notebook_path.lower(), ["kaggle"]):
+                        if is_path_contains_any(
+                            notebook_path.lower(), ["grpo"]
+                        ) and not is_path_contains_any(
+                            notebook_path.lower(), ["kaggle"]
+                        ):
                             i += 2
                         else:
                             i += 1
@@ -783,7 +837,9 @@ def update_notebook_sections(
                 text_for_last_cell = text_for_last_cell_ollama
             elif is_gguf:
                 text_for_last_cell = text_for_last_cell_gguf
-            elif is_gemma3 and not is_vision and is_gguf: # Vision cannot be transformed to GGUF yet
+            elif (
+                is_gemma3 and not is_vision and is_gguf
+            ):  # Vision cannot be transformed to GGUF yet
                 text_for_last_cell = text_for_last_cell_gemma3
             else:
                 text_for_last_cell = text_for_last_cell_non_gguf
@@ -792,10 +848,10 @@ def update_notebook_sections(
                 # Check if the last cell already contains the text
                 existing_text = "".join(last_cell["source"])
                 if text_for_last_cell not in existing_text:
-                  last_cell["source"].extend(
-                      [f"{line}\n" for line in text_for_last_cell.splitlines()]
-                  )
-                  updated = True  # Mark as updated only if content was added
+                    last_cell["source"].extend(
+                        [f"{line}\n" for line in text_for_last_cell.splitlines()]
+                    )
+                    updated = True  # Mark as updated only if content was added
             else:
                 notebook_content["cells"].append(
                     {
@@ -815,7 +871,11 @@ def update_notebook_sections(
             notebook_content["metadata"]["accelerator"] = "GPU"
             updated = True
         if "colab" not in notebook_content["metadata"]:
-            notebook_content["metadata"]["colab"] = {"provenance": [], "gpuType" : "T4", "include_colab_link": True}
+            notebook_content["metadata"]["colab"] = {
+                "provenance": [],
+                "gpuType": "T4",
+                "include_colab_link": True,
+            }
             updated = True
         if "kernelspec" not in notebook_content["metadata"]:
             notebook_content["metadata"]["kernelspec"] = {
@@ -826,13 +886,18 @@ def update_notebook_sections(
         # Fix rendering in github
         if "widgets" not in notebook_content["metadata"]:
             notebook_content["metadata"]["widgets"] = {
-                "application/vnd.jupyter.widget-state+json" : {
-                    "state" : {}
-                }
+                "application/vnd.jupyter.widget-state+json": {"state": {}}
             }
             updated = True
-        if notebook_content["metadata"]["widgets"].get("application/vnd.jupyter.widget-state+json", None) is not None:
-            notebook_content["metadata"]["widgets"]["application/vnd.jupyter.widget-state+json"]["state"] = {}
+        if (
+            notebook_content["metadata"]["widgets"].get(
+                "application/vnd.jupyter.widget-state+json", None
+            )
+            is not None
+        ):
+            notebook_content["metadata"]["widgets"][
+                "application/vnd.jupyter.widget-state+json"
+            ]["state"] = {}
             updated = True
 
         if updated:
@@ -852,6 +917,7 @@ def update_notebook_sections(
 
 import re
 
+
 def replace(text, g, f):
     text = text.replace("(", r"\(")
     text = text.replace(")", r"\)")
@@ -863,7 +929,7 @@ def replace(text, g, f):
         r"([\s]{1,})([\"\'][ ]{0,})" + text + r"(\\n[\"\']\,\n)",
         g,
         f,
-        flags = re.MULTILINE,
+        flags=re.MULTILINE,
     )
     if " = " not in text:
         # Also replace x=x and x = x
@@ -872,17 +938,25 @@ def replace(text, g, f):
             r"([\s]{1,})([\"\'][ ]{0,})" + text + r"(\\n[\"\']\,\n)",
             g,
             f,
-            flags = re.MULTILINE,
+            flags=re.MULTILINE,
         )
     return f
+
+
 pass
 
+
 def update_unsloth_config(filename):
-    with open(filename, "r", encoding = "utf-8") as f: f = f.read()
-    if "from transformers import TrainingArguments\\n" not in f: return
-    if "from trl import SFTTrainer\\n" not in f: return
-    if "SFTConfig" in f: return
-    if "UnslothTrainingArguments" in f: return
+    with open(filename, "r", encoding="utf-8") as f:
+        f = f.read()
+    if "from transformers import TrainingArguments\\n" not in f:
+        return
+    if "from trl import SFTTrainer\\n" not in f:
+        return
+    if "SFTConfig" in f:
+        return
+    if "UnslothTrainingArguments" in f:
+        return
 
     f = replace("from unsloth import is_bfloat16_supported", "", f)
     f = replace("from transformers import TrainingArguments", "", f)
@@ -900,10 +974,13 @@ def update_unsloth_config(filename):
     f = replace("dataset_num_proc = 4,", "", f)
 
     # Fix all spacings x=x to x = x
-    spaces = r'(\"[ ]{4,}[^\<\n]{1,}[^ \=\'\"])\=([^ \=\'\"].*?\,\n)'
+    spaces = r"(\"[ ]{4,}[^\<\n]{1,}[^ \=\'\"])\=([^ \=\'\"].*?\,\n)"
     f = re.sub(spaces, r"\1 = \2", f)
 
-    with open(filename, "w", encoding = "utf-8") as w: w.write(f)
+    with open(filename, "w", encoding="utf-8") as w:
+        w.write(f)
+
+
 pass
 
 
@@ -929,6 +1006,7 @@ def main():
         )
         # update_unsloth_config(notebook_file)
 
+
 def add_colab_badge(notebooks_dir):
     paths = glob(os.path.join(notebooks_dir, "*.ipynb"))
     paths = [x.replace("\\", "/") for x in paths]
@@ -940,16 +1018,18 @@ def add_colab_badge(notebooks_dir):
             with open(path, "r", encoding="utf-8") as f:
                 notebook_content = json.load(f)
 
-            badge = badge_section.format(link_colab=(f"https://colab.research.google.com/github/unslothai/notebooks/blob/main/"+path).replace(" ", "%20"))
+            badge = badge_section.format(
+                link_colab=(
+                    f"https://colab.research.google.com/github/unslothai/notebooks/blob/main/"
+                    + path
+                ).replace(" ", "%20")
+            )
             notebook_content["cells"].insert(
                 0,
                 {
                     "cell_type": "markdown",
                     "metadata": {},
-                    "source": [
-                        f"{line}\n"
-                        for line in badge.splitlines()
-                    ],
+                    "source": [f"{line}\n" for line in badge.splitlines()],
                 },
             )
 
@@ -961,13 +1041,15 @@ def update_readme(
     args,
     readme_path,
     notebooks_dir,
-    architecture_mapping, 
-    known_types_ordered,  
-    type_order=None,      
+    architecture_mapping,
+    known_types_ordered,
+    type_order=None,
     kaggle_accelerator="nvidiaTeslaT4",
 ):
     if args.to_main_repo:
-        base_url_colab = "https://colab.research.google.com/github/unslothai/notebooks/blob/main/"
+        base_url_colab = (
+            "https://colab.research.google.com/github/unslothai/notebooks/blob/main/"
+        )
         base_url_kaggle = "https://www.kaggle.com/notebooks/welcome?src=https://github.com/unslothai/notebooks/blob/main/"
     else:
         base_url_colab = f"https://colab.research.google.com/github/unslothai/notebooks/blob/{current_branch}/"
@@ -976,12 +1058,12 @@ def update_readme(
     paths = glob(os.path.join(notebooks_dir, "*.ipynb"))
     paths = [x.replace("\\", "/") for x in paths]
 
-    list_models = ['GRPO'] 
+    list_models = ["GRPO"]
     unique_architectures = sorted(list(set(architecture_mapping.values())))
     for arch in unique_architectures:
         if arch not in list_models:
             list_models.append(arch)
-    list_models.append('Other') 
+    list_models.append("Other")
 
     sections = {}
     for section in list_models:
@@ -998,35 +1080,44 @@ def update_readme(
     print(f"Processing {len(paths)} notebooks...")
     for path in paths:
         # Ignore HF course and Advanced notebooks
-        if is_path_contains_any(path.lower(), [hf_course_name.lower(), "Advanced".lower()]):
+        if is_path_contains_any(
+            path.lower(), [hf_course_name.lower(), "Advanced".lower()]
+        ):
             continue
 
         notebook_name = os.path.basename(path)
         std_notebook_name = notebook_name.replace("-", "_")
-        is_kaggle = is_path_contains_any(path.lower(), ["kaggle"]) 
+        is_kaggle = is_path_contains_any(path.lower(), ["kaggle"])
 
         try:
             info = extract_model_info_refined(
-                std_notebook_name,
-                architecture_mapping,
-                known_types_ordered
+                std_notebook_name, architecture_mapping, known_types_ordered
             )
         except Exception as e:
             print(f"Error processing {notebook_name}: {e}")
-            info = {'name': notebook_name.replace('.ipynb',''), 'size': None, 'type': 'Error', 'architecture': None} # Fallback
+            info = {
+                "name": notebook_name.replace(".ipynb", ""),
+                "size": None,
+                "type": "Error",
+                "architecture": None,
+            }  # Fallback
 
-        model_name = info['name'] if info and info['name'] else notebook_name.replace('.ipynb','') 
-        model_type = info['type'] if info and info['type'] else "" 
-        architecture = info['architecture'] if info else None
-        size = info['size'] 
-        size = size.replace(r"_", " ") if size else None 
+        model_name = (
+            info["name"]
+            if info and info["name"]
+            else notebook_name.replace(".ipynb", "")
+        )
+        model_type = info["type"] if info and info["type"] else ""
+        architecture = info["architecture"] if info else None
+        size = info["size"]
+        size = size.replace(r"_", " ") if size else None
         size = f"**({size})**" if size else ""
 
-        section_name = "Other" 
-        if model_type == 'GRPO':
-            section_name = 'GRPO'
+        section_name = "Other"
+        if model_type == "GRPO":
+            section_name = "GRPO"
         elif architecture and architecture in list_models:
-             section_name = architecture
+            section_name = architecture
         link_base = base_url_kaggle if is_kaggle else base_url_colab
         link_url = f"{link_base}{path}"
 
@@ -1046,22 +1137,22 @@ def update_readme(
                 "type": model_type,
                 "link": link,
                 "section": section_name,
-                "path": path, 
-                "architecture" : architecture, 
-                "size" : size, 
+                "path": path,
+                "architecture": architecture,
+                "size": size,
             }
         )
 
     def get_sort_key(x):
         section_index = list_models.index(x["section"])
-        version_key = extract_version(x["model"]) 
+        version_key = extract_version(x["model"])
 
-        type_sort_val = float("inf") 
-        current_type = x["type"].strip('*') 
+        type_sort_val = float("inf")
+        current_type = x["type"].strip("*")
         if type_order and current_type in type_order:
             type_sort_val = type_order.index(current_type)
-        elif current_type: 
-             type_sort_val = current_type
+        elif current_type:
+            type_sort_val = current_type
 
         return version_key
 
@@ -1069,18 +1160,26 @@ def update_readme(
 
     for data in notebook_data:
         row = f"| **{data['model']}** {data['size']} | {data['type']} | {data['link']} |\n"
-        platform = "Kaggle" if "kaggle" in data['link'].lower() else "Colab"
+        platform = "Kaggle" if "kaggle" in data["link"].lower() else "Colab"
         sections[data["section"]][platform]["rows"].append(row)
 
     for section in sections:
         try:
-            sections[section]["Colab"]["rows"].sort(key=lambda x: extract_version_from_row(x), reverse=True)
+            sections[section]["Colab"]["rows"].sort(
+                key=lambda x: extract_version_from_row(x), reverse=True
+            )
         except Exception as e:
-            print(f"Warning: Could not sort Colab rows for section '{section}' by version: {e}")
+            print(
+                f"Warning: Could not sort Colab rows for section '{section}' by version: {e}"
+            )
         try:
-            sections[section]["Kaggle"]["rows"].sort(key=lambda x: extract_version_from_row(x), reverse=True)
+            sections[section]["Kaggle"]["rows"].sort(
+                key=lambda x: extract_version_from_row(x), reverse=True
+            )
         except Exception as e:
-            print(f"Warning: Could not sort Kaggle rows for section '{section}' by version: {e}")
+            print(
+                f"Warning: Could not sort Kaggle rows for section '{section}' by version: {e}"
+            )
 
     try:
         with open(readme_path, "r", encoding="utf-8") as f:
@@ -1099,9 +1198,11 @@ def update_readme(
             end_marker_alt = "# 📒 Kaggle Notebooks"
             end_index = readme_content.find(end_marker_alt)
             if end_index == -1:
-                raise ValueError(f"End marker '{end_marker}' or '{end_marker_alt}' not found in README.")
+                raise ValueError(
+                    f"End marker '{end_marker}' or '{end_marker_alt}' not found in README."
+                )
         content_before = readme_content[:start_index]
-        content_after = readme_content[end_index:] 
+        content_after = readme_content[end_index:]
 
         temp = (
             "(https://github.com/unslothai/notebooks/#-kaggle-notebooks).\n\n"
@@ -1113,7 +1214,7 @@ def update_readme(
 
         kaggle_updated_notebooks_links = (
             "# 📒 Kaggle Notebooks\n"
-            "<details>\n  <summary>\n" 
+            "<details>\n  <summary>\n"
             "    Click for all our Kaggle notebooks categorized by model:\n  "
             "</summary>\n\n"
         )
@@ -1122,47 +1223,49 @@ def update_readme(
             if sections[section]["Colab"]["rows"]:
                 colab_updated_notebooks_links += sections[section]["Colab"]["header"]
                 colab_updated_notebooks_links += colab_table_header
-                colab_updated_notebooks_links += "".join(sections[section]["Colab"]["rows"]) + "\n"
+                colab_updated_notebooks_links += (
+                    "".join(sections[section]["Colab"]["rows"]) + "\n"
+                )
 
             if sections[section]["Kaggle"]["rows"]:
                 kaggle_updated_notebooks_links += sections[section]["Kaggle"]["header"]
                 kaggle_updated_notebooks_links += kaggle_table_header
-                kaggle_updated_notebooks_links += "".join(sections[section]["Kaggle"]["rows"]) + "\n"
+                kaggle_updated_notebooks_links += (
+                    "".join(sections[section]["Kaggle"]["rows"]) + "\n"
+                )
 
         kaggle_updated_notebooks_links += "</details>\n\n"
 
-        now = datetime.now() 
+        now = datetime.now()
         timestamp = f"\n"
 
         updated_readme_content = (
             content_before
             + colab_updated_notebooks_links
-            + kaggle_updated_notebooks_links 
+            + kaggle_updated_notebooks_links
             + timestamp
-            + content_after 
+            + content_after
         )
 
         if end_marker_alt and end_index != -1:
-             content_after = readme_content[end_index:]
-             next_section_index = content_after.find("\n#")
-             if next_section_index != -1:
-                 content_after = content_after[next_section_index:] 
-             else:
-                  
-                  explicit_end_marker_index = content_after.find("")
-                  if explicit_end_marker_index != -1:
-                      content_after = content_after[explicit_end_marker_index:]
-                  else:
-                      content_after = "" 
+            content_after = readme_content[end_index:]
+            next_section_index = content_after.find("\n#")
+            if next_section_index != -1:
+                content_after = content_after[next_section_index:]
+            else:
+                explicit_end_marker_index = content_after.find("")
+                if explicit_end_marker_index != -1:
+                    content_after = content_after[explicit_end_marker_index:]
+                else:
+                    content_after = ""
 
-             updated_readme_content = ( 
+            updated_readme_content = (
                 content_before
                 + colab_updated_notebooks_links
-                + kaggle_updated_notebooks_links 
+                + kaggle_updated_notebooks_links
                 + timestamp
                 + content_after
-             )
-
+            )
 
         with open(readme_path, "w", encoding="utf-8") as f:
             f.write(updated_readme_content)
@@ -1176,6 +1279,7 @@ def update_readme(
     except Exception as e:
         print(f"An error occurred while updating {readme_path}: {e}")
         import traceback
+
         traceback.print_exc()
 
 
@@ -1212,9 +1316,13 @@ def copy_and_update_notebooks(
 
         if "GRPO" in template_notebook_path:
             hf_course_notebook_name = f"{hf_course_name}-" + notebook_name
-            destination_notebook_path = os.path.join(destination_dir, hf_course_notebook_name)
+            destination_notebook_path = os.path.join(
+                destination_dir, hf_course_notebook_name
+            )
             shutil.copy2(template_notebook_path, destination_notebook_path)
-            print(f"Copied f'{hf_course_name}-{notebook_name}' to '{destination_notebook_path}'")
+            print(
+                f"Copied f'{hf_course_name}-{notebook_name}' to '{destination_notebook_path}'"
+            )
 
         update_notebook_sections(
             os.path.join(destination_dir, colab_notebook_name),
@@ -1232,15 +1340,30 @@ def copy_and_update_notebooks(
             new_announcement,
         )
 
-def missing_files(nb: str | os.PathLike, original_template: str | os.PathLike) -> list[str]:
+
+def missing_files(
+    nb: str | os.PathLike, original_template: str | os.PathLike
+) -> list[str]:
     nb_abs = os.path.abspath(nb)
     original_template_abs = os.path.abspath(original_template)
 
-    files_in_nb = {f for f in os.listdir(nb_abs) if os.path.isfile(os.path.join(nb_abs, f))}
-    files_in_original_template = {f for f in os.listdir(original_template_abs) if os.path.isfile(os.path.join(original_template_abs, f))}
+    files_in_nb = {
+        f for f in os.listdir(nb_abs) if os.path.isfile(os.path.join(nb_abs, f))
+    }
+    files_in_original_template = {
+        f
+        for f in os.listdir(original_template_abs)
+        if os.path.isfile(os.path.join(original_template_abs, f))
+    }
 
-    files_in_nb = {f for f in files_in_nb if not (f.startswith("Kaggle") or f.startswith("HuggingFace Course"))}
-    files_in_original_template = {f for f in files_in_original_template if not f.startswith("Kaggle")}
+    files_in_nb = {
+        f
+        for f in files_in_nb
+        if not (f.startswith("Kaggle") or f.startswith("HuggingFace Course"))
+    }
+    files_in_original_template = {
+        f for f in files_in_original_template if not f.startswith("Kaggle")
+    }
 
     only_in_nb = files_in_nb - files_in_original_template
     return sorted(list(only_in_nb))
@@ -1261,7 +1384,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--reverse",
         action="store_true",
-        help="If true, instead of checking from original_template to nb, it will check nb to original_template instead"
+        help="If true, instead of checking from original_template to nb, it will check nb to original_template instead",
     )
     args = parser.parse_args()
 
@@ -1301,13 +1424,13 @@ if __name__ == "__main__":
         "CSV",
         "Inference",
         "Unsloth_Studio",
-        "GRPO"
+        "GRPO",
     ]  # Define your desired order here
     update_readme(
-        args, 
-        readme_path, 
-        notebook_directory, 
+        args,
+        readme_path,
+        notebook_directory,
         ARCHITECTURE_MAPPING,
         KNOWN_TYPES_ORDERED,
-        type_order
+        type_order,
     )
